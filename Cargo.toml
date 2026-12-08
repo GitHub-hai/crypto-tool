@@ -1,0 +1,56 @@
+[package]
+name = "crypto-tool"
+version = "0.4.0"
+edition = "2021"
+authors = ["WU GUOHAI <GitHub-hai@users.noreply.github.com>"]
+description = "A versatile encryption/decryption utility supporting AES, SM2, SM3, SM4, RSA, Ed25519, ChaCha20, SHA, and more"
+license = "MIT"
+repository = "https://github.com/GitHub-hai/crypto-tool"
+
+[lib]
+name = "crypto_tool"
+path = "src/lib.rs"
+
+[[bin]]
+name = "crypto-tool"
+path = "src/main.rs"
+
+[dependencies]
+thiserror = "2"
+rand = "0.8"
+
+# Symmetric & AEAD ciphers
+aes = "0.8"
+cbc = { version = "0.1", features = ["alloc"] }
+ecb = { version = "0.1", features = ["alloc"] }
+aes-gcm = "0.10"
+chacha20poly1305 = "0.10"
+sm4 = "0.5"
+
+# Asymmetric & SM2 / SM3
+sm3 = "0.4"
+sm2 = { version = "0.14", features = ["arithmetic", "dsa", "pke", "pkcs8", "pem"] }
+rsa = { version = "0.9", features = ["sha2", "pem"] }
+ed25519-dalek = { version = "2", features = ["rand_core", "pkcs8", "pem"] }
+
+# Hashing, HMAC, KDF, constant-time
+md-5 = "0.10"
+sha1 = "0.10"
+sha2 = "0.10"
+hmac = "0.12"
+pbkdf2 = { version = "0.12", features = ["simple"] }
+subtle = "2"
+
+# Encoding
+hex = "0.4"
+base64 = "0.22"
+
+# CLI
+clap = { version = "4", features = ["derive"] }
+rpassword = "7"
+
+# GUI
+eframe = "0.31"
+rfd = "0.15"
+arboard = "3"
+open = "5"
